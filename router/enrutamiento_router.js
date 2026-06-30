@@ -9,4 +9,12 @@ router.post('/clientes', clienteController.registrar);
 router.put('/clientes/:id', clienteController.actualizar);
 router.delete('/clientes/:id', clienteController.eliminar);
 
+router.get('/clientes', clienteController.consultar);
+
+router.get('/registrarclientes', clienteController.formulario);
+
+router.get('/verclientes/:id', clienteController.verCliente);
+
+router.get('/editarclientes/:id', clienteController.editarCliente);
+
 module.exports = router;

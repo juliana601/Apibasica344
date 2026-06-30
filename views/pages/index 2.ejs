@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <%- include('../partials/head'); %>
 </head>
+
 <body class="container">
 
     <header>
@@ -23,16 +25,34 @@
                 </thead>
                 <tbody>
                     <% clientes.forEach(function(cliente) { %>
-                    <tr>
-                        <td><%= cliente.nombre %></td>
-                        <td><%= cliente.email %></td>
-                        <td><%= cliente.telefono %></td>
-                        <td>
-                            <a class="btn btn-outline-warning btn-sm" href="">Editar</a>
-                            <a class="btn btn-outline-danger btn-sm" href="">Eliminar</a>
-                        </td>
-                    </tr>
-                    <% }); %>
+                        <tr>
+                            <td>
+                                <%= cliente.nombre %>
+                            </td>
+                            <td>
+                                <%= cliente.email %>
+                            </td>
+                            <td>
+                                <%= cliente.telefono %>
+                            </td>
+                            <td>
+                                <a class="btn btn-outline-info btn-sm" href="/api/v1/verclientes/<%= cliente.email %>">
+                                    Ver
+                                </a>
+
+                                <a class="btn btn-outline-warning btn-sm" href="/api/v1/editarclientes/<%= cliente.email %>">
+                                    Editar
+                                </a>
+
+                                <button class="btn btn-outline-danger btn-sm"
+                                    onclick="eliminarCliente('<%= cliente.email %>')">
+
+                                    Eliminar
+
+                                </button>
+                            </td>
+                        </tr>
+                        <% }); %>
                 </tbody>
             </table>
         </div>
@@ -42,5 +62,37 @@
         <%- include('../partials/footer'); %>
     </footer>
 
+    <script>
+        async function eliminarCliente(email) {
+
+            if (!confirm("¿Desea eliminar este cliente?")) {
+
+                return;
+
+            }
+
+            const respuesta = await fetch("/api/v1/clientes/" + email, {
+
+                method: "DELETE"
+
+            });
+
+            if (respuesta.ok) {
+
+                alert("Cliente eliminado");
+
+                location.reload();
+
+            } else {
+
+                alert("No fue posible eliminar.");
+
+            }
+
+        }
+
+    </script>
+
 </body>
+
 </html>

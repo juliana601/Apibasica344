@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 var conexion = '';
 
-const URI = process.env.MONGOURI;
+const URI = process.env.MONGODB_URI;
 
 if (!URI) {
   console.error('Falta MONGOURI en el archivo .env');

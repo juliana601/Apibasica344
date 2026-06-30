@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../partials/head'); %>
+</head>
+
+<body class="container">
+
+<header>
+    <%- include('../partials/header'); %>
+</header>
+
+<div class="container mt-4">
+
+    <h2>Editar Cliente</h2>
+
+    <form id="formEditar">
+
+        <div class="mb-3">
+
+            <label>Nombre</label>
+
+            <input
+                class="form-control"
+                type="text"
+                id="nombre"
+                value="<%= cliente.nombre %>">
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Email</label>
+
+            <input
+                class="form-control"
+                type="email"
+                id="email"
+                value="<%= cliente.email %>"
+                readonly>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Teléfono</label>
+
+            <input
+                class="form-control"
+                type="text"
+                id="telefono"
+                value="<%= cliente.telefono %>">
+
+        </div>
+
+        <button class="btn btn-success">
+            Guardar
+        </button>
+
+        <a href="/api/v1/clientes" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+<footer>
+    <%- include('../partials/footer'); %>
+</footer>
+
+<script>
+
+document.getElementById("formEditar").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const email=document.getElementById("email").value;
+
+    const datos={
+
+        nombre:document.getElementById("nombre").value,
+
+        email:email,
+
+        telefono:document.getElementById("telefono").value
+
+    };
+
+    const respuesta=await fetch("/api/v1/clientes/"+email,{
+
+        method:"PUT",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify(datos)
+
+    });
+
+    if(respuesta.ok){
+
+        alert("Cliente actualizado correctamente");
+
+        window.location="/api/v1/clientes";
+
+    }else{
+
+        alert("Error al actualizar");
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -11,8 +11,8 @@ exports.formulario = async (req, res) => {
 exports.consultar = async (req, res) => {
   try {
     const clientes = await Cliente.find();
-    // res.json(clientes);
-    res.render('pages/index', { clientes: clientes })
+
+    res.render('pages/index 2', { clientes: clientes })
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -81,5 +81,38 @@ exports.eliminar = async (req, res) => {
     console.log(clientes);
   } catch (error) {
     res.status(500).json({ error: error.message });
+  }
+}
+
+exports.verCliente = async (req, res) => {
+  try {
+    const cliente = await Cliente.findOne({
+      email: req.params.id
+    });
+
+    res.render("pages/verclientes", {
+      cliente
+    });
+  } catch (error) {
+    res.status(500).json({
+      error: error.message
+    });
+  }
+}
+
+
+exports.editarCliente = async (req, res) => {
+  try {
+    const cliente = await Cliente.findOne({
+      email: req.params.id
+    });
+      console.log(cliente); 
+    res.render("pages/editarclientes", {
+      cliente
+    });
+  } catch (error) {
+    res.status(500).json({
+      error: error.message
+    });
   }
 }

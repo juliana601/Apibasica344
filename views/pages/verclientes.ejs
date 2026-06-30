@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../partials/head'); %>
+</head>
+
+<body class="container">
+
+<header>
+    <%- include('../partials/header'); %>
+</header>
+
+<div class="container mt-4">
+
+    <h2>Información del Cliente</h2>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Nombre</th>
+            <td><%= cliente.nombre %></td>
+        </tr>
+
+        <tr>
+            <th>Email</th>
+            <td><%= cliente.email %></td>
+        </tr>
+
+        <tr>
+            <th>Teléfono</th>
+            <td><%= cliente.telefono %></td>
+        </tr>
+
+    </table>
+
+    <a href="/api/v1/clientes" class="btn btn-primary">
+        Volver
+    </a>
+
+</div>
+
+<footer>
+    <%- include('../partials/footer'); %>
+</footer>
+
+</body>
+
+</html>
